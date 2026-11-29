@@ -39,12 +39,31 @@ a{color:#15171A}a:hover{color:#8A5410;text-decoration:underline}
 .service-faq { padding: 20px 24px; margin-bottom: 12px; background: #FFF; border: 1px solid #E2DFD8; border-radius: 8px; }
 .service-faq p { margin: 0; }
 .service-contact { background: #ECEAE5; }
+
+.skip-link { position: absolute; inset-block-start: 8px; inset-inline-start: 8px; z-index: 10; transform: translateY(calc(-100% - 16px)); background: #F2A33A; color: #15171A; padding: 10px 16px; border-radius: 6px; font-weight: 600; }
+.skip-link:focus { transform: translateY(0); }
+:focus-visible { outline: 2px solid #8A5410; outline-offset: 3px; }
+header :focus-visible, footer :focus-visible, #acasa :focus-visible, .service-hero :focus-visible { outline-color: #F2A33A; }
+
+.service-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.service-whatsapp { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 48px; padding: 10px 16px; border: 1px solid currentColor; border-radius: 6px; font-weight: 600; }
+.service-hero .service-whatsapp { color: #E5E7EA; }
+.service-hero .service-whatsapp:hover { color: #F2A33A; }
+.service-hero .service-booking-note { margin-bottom: 12px; font-size: 16px; }
+.service-example { padding: clamp(18px, 4vw, 28px); background: #FFFFFF; border: 1px solid #E2DFD8; border-radius: 8px; overflow-wrap: anywhere; }
+.service-example dl, .service-example ol { margin-bottom: 16px; }
+.service-example dt { margin: 12px 0 2px; font-weight: 600; }
+.service-example dd { margin: 0; }
+.service-example li + li { margin-top: 4px; }
+.service-example a { color: #8A5410; }
+.service-example p:last-child { margin-bottom: 0; }
 </style>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Putem lucra cu rafturile și utilajele existente?","acceptedAnswer":{"@type":"Answer","text":"Da. Verificăm în ce măsură instalația actuală poate răspunde cerințelor și ce schimbări de amplasare sau de proceduri sunt posibile. Dacă este nevoie de echipamente noi, definim cerințele înainte de a cere oferte."}},{"@type":"Question","name":"Cât durează evaluarea depozitului?","acceptedAnswer":{"@type":"Answer","text":"O evaluare inițială poate dura una sau două zile. Un proiect complet depinde de suprafață, datele disponibile, complexitatea fluxurilor și coordonarea cu furnizorii."}},{"@type":"Question","name":"Este obligatoriu să automatizăm depozitul?","acceptedAnswer":{"@type":"Answer","text":"Putem începe cu amplasarea produselor, traseele și modul de reaprovizionare. Evaluăm automatizarea atunci când volumul, repetabilitatea activității și cerințele de capacitate justifică o comparație cu soluțiile disponibile."}},{"@type":"Question","name":"Ce informații ajută la prima discuție?","acceptedAnswer":{"@type":"Answer","text":"Un plan al depozitului, câteva exemple de comenzi, tipul echipamentelor și o descriere a blocajului sunt suficiente pentru a începe. Stabilim împreună ce date mai trebuie verificate în teren."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Putem lucra cu rafturile și utilajele existente?","acceptedAnswer":{"@type":"Answer","text":"Da. Verificăm în ce măsură instalația actuală poate răspunde cerințelor și ce schimbări de amplasare sau de proceduri sunt posibile. Dacă este nevoie de echipamente noi, definim cerințele înainte de a cere oferte."}},{"@type":"Question","name":"Cât durează evaluarea și cine coordonează implementarea?","acceptedAnswer":{"@type":"Answer","text":"O evaluare inițială poate dura una sau două zile. Dacă doriți și sprijin pentru implementare, putem stabili un proiect separat, inclusiv coordonarea cu furnizorii de rafturi și echipamente. La început clarificăm ce intră în evaluare și ce se ofertează separat."}},{"@type":"Question","name":"Este obligatoriu să automatizăm depozitul?","acceptedAnswer":{"@type":"Answer","text":"Putem începe cu amplasarea produselor, traseele și modul de reaprovizionare. Evaluăm automatizarea atunci când volumul, repetabilitatea activității și cerințele de capacitate justifică o comparație cu soluțiile disponibile."}},{"@type":"Question","name":"Ce informații ajută la prima discuție?","acceptedAnswer":{"@type":"Answer","text":"Un plan al depozitului, câteva exemple de comenzi, tipul echipamentelor și o descriere a blocajului sunt suficiente pentru a începe. Stabilim împreună ce date mai trebuie verificate în teren."}}]}</script>
 </head>
 <body>
 <div style="font-family: 'Poppins', sans-serif; color: #15171A; background: #F6F5F2; font-size: 17px; line-height: 1.6">
+<a class="skip-link" href="#continut">Săriți la conținut</a>
 <header style="background: #15171A; color: #F4F5F6">
 <div style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="/#acasa" style="font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 700; color: #F4F5F6; text-decoration: none; display: flex; align-items: center; gap: 10px"><span style="display: inline-block; width: 22px; height: 4px; background: #F2A33A"></span><span style="display: flex; flex-direction: column; line-height: 1.15">George Pleșa<span style="font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 500; color: #9AA1A9">Consultant în eficiență operațională, digitalizare și integrare AI</span></span></a>
@@ -57,13 +76,17 @@ a{color:#15171A}a:hover{color:#8A5410;text-decoration:underline}
 </nav>
 </div>
 </header>
-<main>
+<main id="continut" tabindex="-1">
 <section class="service-hero">
   <div class="service-wrap">
     <a class="service-back" href="/#servicii">Toate serviciile</a>
-    <h1>Optimizare depozit și consultanță logistică în Cluj</h1>
+    <h1>Optimizarea depozitelor și consultanță logistică în Cluj</h1>
     <p>Reorganizați spațiul și fluxul de materiale pornind de la comenzile, stocurile și echipamentele pe care le aveți. Vă ajut să comparați variantele înainte de a muta rafturile sau de a cumpăra utilaje.</p>
-    <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1iBEu5ObnUSwxjOwbeSz7v2hGVMUgIen-_JUvaFcZynz_-HZnevfdiTfcpIJ1S6fcvrXhoKynU" target="_blank" rel="noopener" style="background: #F2A33A; color: #15171A; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 6px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Programați discuția în calendar</a>
+    <p class="service-booking-note">Prima discuție este gratuită și durează 30 de minute.</p>
+    <div class="service-actions">
+      <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1iBEu5ObnUSwxjOwbeSz7v2hGVMUgIen-_JUvaFcZynz_-HZnevfdiTfcpIJ1S6fcvrXhoKynU" target="_blank" rel="noopener" style="background: #F2A33A; color: #15171A; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 6px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Programați discuția în calendar</a>
+      <a class="service-whatsapp" href="https://wa.me/40755523109" target="_blank" rel="noopener">Scrieți-mi pe WhatsApp</a>
+    </div>
   </div>
 </section>
 <div class="service-wrap service-body">
@@ -77,6 +100,16 @@ a{color:#15171A}a:hover{color:#8A5410;text-decoration:underline}
     <p>Analizez recepția, amplasarea în stoc, reaprovizionarea, pregătirea comenzilor și expediția. Verific planul spațiului, echipamentele existente, dimensiunile și tipurile de încărcături, rulajul și sezonalitatea. Putem discuta și despre regulile de alocare a locațiilor și despre datele pe care le folosește sistemul de gestiune a depozitului.</p>
 <p>În funcție de proiect, primiți propuneri de amplasare a zonelor și de organizare a fluxurilor, cerințe pentru rafturi și stivuitoare și o ordine de implementare. Dacă analiza justifică automatizarea, putem evalua depozite verticale Modula sau Kardex, stivuitoare pentru culoare foarte înguste (VNA), inclusiv cu ghidare prin fir inductiv, sau vehicule ghidate automat (AGV), cum sunt cele Synersight. La nevoie, pot pregăti și coordona inspecția rafturilor conform SR EN 15635.</p>
   </section>
+<section class="service-example">
+    <h2>Ce primiți după evaluarea depozitului</h2>
+    <p>O sinteză a blocajelor observate, măsurile prioritare și datele care trebuie completate. Dacă este nevoie de reorganizare fizică, stabilim în ofertă dacă evaluarea include o schiță preliminară și ce nivel de detaliu va avea.</p>
+    <h3>Exemplu de comparație între două variante</h3>
+    <dl>
+      <dt>Varianta A · Reașezăm produsele cu rulaj mare</dt><dd>Verificăm dacă traseul de pregătire se scurtează și dacă rămân suficiente poziții de palet aproape de expediție.</dd>
+      <dt>Varianta B · Reorganizăm culoarele și rafturile</dt><dd>Verificăm numărul de poziții, accesul echipamentelor și impactul asupra recepției și expediției.</dd>
+    </dl>
+    <p>Pentru ambele variante comparăm pozițiile de palet, distanța și timpul de pregătire a comenzilor, lucrările necesare și investiția estimată. Exemplul ilustrează criteriile de comparație. Valorile provin din datele depozitului dumneavoastră.</p>
+  </section>
   <section>
     <h2>Cum lucrăm în patru pași</h2>
     <ol class="service-steps">
@@ -89,12 +122,12 @@ a{color:#15171A}a:hover{color:#8A5410;text-decoration:underline}
   <section>
     <h2>Cui se adresează</h2>
     <p>Serviciul se adresează fabricilor, centrelor de distribuție și depozitelor care își extind capacitatea, schimbă mixul de produse sau vor să reducă deplasările inutile. Este potrivit și dacă aveți un depozit nou de amenajat sau trebuie să decideți ce păstrați din echipamentele actuale.</p>
-<p>Lucrați direct cu mine. Am peste 14 ani de experiență în operațiuni și supply chain, inclusiv în proiecte din industria auto cu Renault, Horse, Iveco, Gestamp și Thyssenkrupp. Biroul meu este în Cluj-Napoca, pe Str. Regele Ferdinand nr. 22-26, nivelul 3.</p>
+<p>Lucrați direct cu mine. Am peste 14 ani de experiență în operațiuni și supply chain, inclusiv în proiecte din industria auto cu Renault, Horse, Iveco, Gestamp și Thyssenkrupp. Biroul meu este în Cluj-Napoca, pe Str. Regele Ferdinand nr. 22-26, nivelul 3. Lucrez cu firme din toată România. Pentru vizite în afara Clujului, transportul și cazarea se stabilesc în ofertă.</p>
   </section>
   <section>
     <h2>Întrebări frecvente</h2>
     <div class="service-faq"><h3>Putem lucra cu rafturile și utilajele existente?</h3><p>Da. Verificăm în ce măsură instalația actuală poate răspunde cerințelor și ce schimbări de amplasare sau de proceduri sunt posibile. Dacă este nevoie de echipamente noi, definim cerințele înainte de a cere oferte.</p></div>
-    <div class="service-faq"><h3>Cât durează evaluarea depozitului?</h3><p>O evaluare inițială poate dura una sau două zile. Un proiect complet depinde de suprafață, datele disponibile, complexitatea fluxurilor și coordonarea cu furnizorii.</p></div>
+    <div class="service-faq"><h3>Cât durează evaluarea și cine coordonează implementarea?</h3><p>O evaluare inițială poate dura una sau două zile. Dacă doriți și sprijin pentru implementare, putem stabili un proiect separat, inclusiv coordonarea cu furnizorii de rafturi și echipamente. La început clarificăm ce intră în evaluare și ce se ofertează separat.</p></div>
     <div class="service-faq"><h3>Este obligatoriu să automatizăm depozitul?</h3><p>Putem începe cu amplasarea produselor, traseele și modul de reaprovizionare. Evaluăm automatizarea atunci când volumul, repetabilitatea activității și cerințele de capacitate justifică o comparație cu soluțiile disponibile.</p></div>
     <div class="service-faq"><h3>Ce informații ajută la prima discuție?</h3><p>Un plan al depozitului, câteva exemple de comenzi, tipul echipamentelor și o descriere a blocajului sunt suficiente pentru a începe. Stabilim împreună ce date mai trebuie verificate în teren.</p></div>
   </section>
@@ -103,7 +136,10 @@ a{color:#15171A}a:hover{color:#8A5410;text-decoration:underline}
   <div class="service-wrap">
     <h2>Programați o discuție</h2>
     <p>Rezervați prima discuție gratuită, de 30 de minute. Îmi puteți descrie fluxul actual și ce vreți să obțineți din reorganizarea depozitului.</p>
-    <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1iBEu5ObnUSwxjOwbeSz7v2hGVMUgIen-_JUvaFcZynz_-HZnevfdiTfcpIJ1S6fcvrXhoKynU" target="_blank" rel="noopener" style="background: #F2A33A; color: #15171A; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 6px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Programați discuția în calendar</a>
+    <div class="service-actions">
+      <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1iBEu5ObnUSwxjOwbeSz7v2hGVMUgIen-_JUvaFcZynz_-HZnevfdiTfcpIJ1S6fcvrXhoKynU" target="_blank" rel="noopener" style="background: #F2A33A; color: #15171A; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 6px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Programați discuția în calendar</a>
+      <a class="service-whatsapp" href="https://wa.me/40755523109" target="_blank" rel="noopener">Scrieți-mi pe WhatsApp</a>
+    </div>
   </div>
 </section>
 </main>
