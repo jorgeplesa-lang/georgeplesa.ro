@@ -39,12 +39,31 @@ a{color:#15171A}a:hover{color:#8A5410;text-decoration:underline}
 .service-faq { padding: 20px 24px; margin-bottom: 12px; background: #FFF; border: 1px solid #E2DFD8; border-radius: 8px; }
 .service-faq p { margin: 0; }
 .service-contact { background: #ECEAE5; }
+
+.skip-link { position: absolute; inset-block-start: 8px; inset-inline-start: 8px; z-index: 10; transform: translateY(calc(-100% - 16px)); background: #F2A33A; color: #15171A; padding: 10px 16px; border-radius: 6px; font-weight: 600; }
+.skip-link:focus { transform: translateY(0); }
+:focus-visible { outline: 2px solid #8A5410; outline-offset: 3px; }
+header :focus-visible, footer :focus-visible, #acasa :focus-visible, .service-hero :focus-visible { outline-color: #F2A33A; }
+
+.service-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.service-whatsapp { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 48px; padding: 10px 16px; border: 1px solid currentColor; border-radius: 6px; font-weight: 600; }
+.service-hero .service-whatsapp { color: #E5E7EA; }
+.service-hero .service-whatsapp:hover { color: #F2A33A; }
+.service-hero .service-booking-note { margin-bottom: 12px; font-size: 16px; }
+.service-example { padding: clamp(18px, 4vw, 28px); background: #FFFFFF; border: 1px solid #E2DFD8; border-radius: 8px; overflow-wrap: anywhere; }
+.service-example dl, .service-example ol { margin-bottom: 16px; }
+.service-example dt { margin: 12px 0 2px; font-weight: 600; }
+.service-example dd { margin: 0; }
+.service-example li + li { margin-top: 4px; }
+.service-example a { color: #8A5410; }
+.service-example p:last-child { margin-bottom: 0; }
 </style>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cât durează un audit operațional?","acceptedAnswer":{"@type":"Answer","text":"Diagnosticul rapid include o zi în firmă și un raport scurt. Un diagnostic complet presupune, de regulă, trei până la patru zile la fața locului, urmate de redactarea raportului și prezentarea concluziilor."}},{"@type":"Question","name":"Ce date trebuie să pregătim?","acceptedAnswer":{"@type":"Answer","text":"Ajută planul de lucru, situația stocurilor, datele despre comenzi și livrări și orice evidență a opririlor sau a orelor suplimentare. Stabilim lista după ce alegem procesul și întrebarea de analizat."}},{"@type":"Question","name":"Putem începe dacă datele sunt incomplete?","acceptedAnswer":{"@type":"Answer","text":"Da. Pornim de la documentele disponibile și de la observația în teren. În raport precizez care concluzii au suport direct în date și unde avem nevoie de măsurători suplimentare pentru a valida estimările."}},{"@type":"Question","name":"Puteți ajuta și la implementare?","acceptedAnswer":{"@type":"Answer","text":"Da. După prezentarea auditului putem stabili un proiect separat de implementare, cu responsabilități, activități și indicatori definiți împreună cu echipa dumneavoastră."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cât durează un audit operațional?","acceptedAnswer":{"@type":"Answer","text":"Diagnosticul rapid include o zi în firmă și un raport scurt. Un diagnostic complet presupune, de regulă, trei până la patru zile la fața locului, urmate de redactarea raportului și prezentarea concluziilor."}},{"@type":"Question","name":"Ce date trebuie să pregătim și când le trimitem?","acceptedAnswer":{"@type":"Answer","text":"Pentru prima discuție este suficientă o descriere a procesului și a blocajului. După ce stabilim obiectivul, alegem împreună documentele necesare și convenim cum le transmiteți și cine are acces. Puteți începe cu un exemplu anonimizat."}},{"@type":"Question","name":"Putem începe dacă datele sunt incomplete?","acceptedAnswer":{"@type":"Answer","text":"Da. Pornim de la documentele disponibile și de la observația în teren. În raport precizez care concluzii au suport direct în date și unde avem nevoie de măsurători suplimentare pentru a valida estimările."}},{"@type":"Question","name":"Puteți ajuta și la implementare?","acceptedAnswer":{"@type":"Answer","text":"Da. După prezentarea auditului putem stabili un proiect separat de implementare, cu responsabilități, activități și indicatori definiți împreună cu echipa dumneavoastră."}}]}</script>
 </head>
 <body>
 <div style="font-family: 'Poppins', sans-serif; color: #15171A; background: #F6F5F2; font-size: 17px; line-height: 1.6">
+<a class="skip-link" href="#continut">Săriți la conținut</a>
 <header style="background: #15171A; color: #F4F5F6">
 <div style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="/#acasa" style="font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 700; color: #F4F5F6; text-decoration: none; display: flex; align-items: center; gap: 10px"><span style="display: inline-block; width: 22px; height: 4px; background: #F2A33A"></span><span style="display: flex; flex-direction: column; line-height: 1.15">George Pleșa<span style="font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 500; color: #9AA1A9">Consultant în eficiență operațională, digitalizare și integrare AI</span></span></a>
@@ -57,13 +76,18 @@ a{color:#15171A}a:hover{color:#8A5410;text-decoration:underline}
 </nav>
 </div>
 </header>
-<main>
+<main id="continut" tabindex="-1">
 <section class="service-hero">
   <div class="service-wrap">
     <a class="service-back" href="/#servicii">Toate serviciile</a>
     <h1>Audit operațional pentru fabrici și depozite în Cluj</h1>
     <p>Aflați unde pierdeți timp și bani în producție sau în depozit. Urmăresc activitatea la fața locului, verific ce arată datele și vă propun măsurile pe care merită să le luați mai întâi.</p>
-    <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1iBEu5ObnUSwxjOwbeSz7v2hGVMUgIen-_JUvaFcZynz_-HZnevfdiTfcpIJ1S6fcvrXhoKynU" target="_blank" rel="noopener" style="background: #F2A33A; color: #15171A; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 6px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Programați discuția în calendar</a>
+    <p class="service-booking-note">Acesta este un serviciu de consultanță pe care îl ofer direct. <a style="color: #E5E7EA; text-underline-offset: 4px" href="/#kyntra">Kyntra Insight</a> este platforma software pe care o testăm în proiecte pilot.</p>
+    <p class="service-booking-note">Prima discuție este gratuită și durează 30 de minute.</p>
+    <div class="service-actions">
+      <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1iBEu5ObnUSwxjOwbeSz7v2hGVMUgIen-_JUvaFcZynz_-HZnevfdiTfcpIJ1S6fcvrXhoKynU" target="_blank" rel="noopener" style="background: #F2A33A; color: #15171A; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 6px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Programați discuția în calendar</a>
+      <a class="service-whatsapp" href="https://wa.me/40755523109" target="_blank" rel="noopener">Scrieți-mi pe WhatsApp</a>
+    </div>
   </div>
 </section>
 <div class="service-wrap service-body">
@@ -76,6 +100,18 @@ a{color:#15171A}a:hover{color:#8A5410;text-decoration:underline}
     <h2>Ce include serviciul</h2>
     <p>Analiza cuprinde discuții cu oamenii care execută și coordonează activitatea, observații în teren și verificarea datelor disponibile. În funcție de obiectiv, urmăresc fluxul de materiale, stocurile, timpii de așteptare, predarea între ture, calitatea și modul în care se stabilesc prioritățile. Verific și dacă indicatorii existenți surprind problema pe care vreți să o rezolvați.</p>
 <p>Primiți un raport cu situația observată, blocajele principale și trei până la cinci măsuri prioritare. Pentru fiecare, explic ce ar trebui schimbat și cum puteți verifica efectul în timp și în bani. Raportul indică ce am măsurat și ce am estimat, inclusiv ipotezele care pot schimba rezultatul. La prezentare discutăm ordinea măsurilor, responsabilitățile și informațiile de care echipa mai are nevoie înainte de implementare.</p>
+  </section>
+<section class="service-example">
+    <h2>Model de raport de audit</h2>
+    <p>Exemplu ilustrativ. În raportul dumneavoastră, fiecare constatare va fi legată de observațiile și datele disponibile.</p>
+    <dl>
+      <dt>Constatare</dt><dd>Linia așteaptă materiale după schimbarea comenzii.</dd>
+      <dt>Dovadă</dt><dd>Comparăm ora schimbării din plan cu ora la care materialul ajunge la linie și verificăm situația în teren.</dd>
+      <dt>Măsură propusă</dt><dd>Pregătim materialul pentru următoarea comandă și confirmăm disponibilitatea înainte de schimbare.</dd>
+      <dt>Responsabil și indicator</dt><dd>Responsabilul de tură urmărește minutele de așteptare cauzate de lipsa materialelor.</dd>
+      <dt>Impact estimat</dt><dd>Calculăm timpul recuperabil după măsurarea frecvenței și duratei opririlor. Marcăm ipotezele și separăm estimările de măsurători.</dd>
+    </dl>
+    <p>Oferta scrisă stabilește când primiți raportul și când discutăm concluziile.</p>
   </section>
   <section>
     <h2>Cum lucrăm în patru pași</h2>
@@ -94,7 +130,7 @@ a{color:#15171A}a:hover{color:#8A5410;text-decoration:underline}
   <section>
     <h2>Întrebări frecvente</h2>
     <div class="service-faq"><h3>Cât durează un audit operațional?</h3><p>Diagnosticul rapid include o zi în firmă și un raport scurt. Un diagnostic complet presupune, de regulă, trei până la patru zile la fața locului, urmate de redactarea raportului și prezentarea concluziilor.</p></div>
-    <div class="service-faq"><h3>Ce date trebuie să pregătim?</h3><p>Ajută planul de lucru, situația stocurilor, datele despre comenzi și livrări și orice evidență a opririlor sau a orelor suplimentare. Stabilim lista după ce alegem procesul și întrebarea de analizat.</p></div>
+    <div class="service-faq"><h3>Ce date trebuie să pregătim și când le trimitem?</h3><p>Pentru prima discuție este suficientă o descriere a procesului și a blocajului. După ce stabilim obiectivul, alegem împreună documentele necesare și convenim cum le transmiteți și cine are acces. Puteți începe cu un exemplu anonimizat.</p></div>
     <div class="service-faq"><h3>Putem începe dacă datele sunt incomplete?</h3><p>Da. Pornim de la documentele disponibile și de la observația în teren. În raport precizez care concluzii au suport direct în date și unde avem nevoie de măsurători suplimentare pentru a valida estimările.</p></div>
     <div class="service-faq"><h3>Puteți ajuta și la implementare?</h3><p>Da. După prezentarea auditului putem stabili un proiect separat de implementare, cu responsabilități, activități și indicatori definiți împreună cu echipa dumneavoastră.</p></div>
   </section>
@@ -103,7 +139,10 @@ a{color:#15171A}a:hover{color:#8A5410;text-decoration:underline}
   <div class="service-wrap">
     <h2>Programați o discuție</h2>
     <p>În prima discuție de 30 de minute îmi puteți descrie problema, procesul implicat și datele pe care le aveți. Discuția este gratuită și fără obligații.</p>
-    <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1iBEu5ObnUSwxjOwbeSz7v2hGVMUgIen-_JUvaFcZynz_-HZnevfdiTfcpIJ1S6fcvrXhoKynU" target="_blank" rel="noopener" style="background: #F2A33A; color: #15171A; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 6px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Programați discuția în calendar</a>
+    <div class="service-actions">
+      <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1iBEu5ObnUSwxjOwbeSz7v2hGVMUgIen-_JUvaFcZynz_-HZnevfdiTfcpIJ1S6fcvrXhoKynU" target="_blank" rel="noopener" style="background: #F2A33A; color: #15171A; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 6px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Programați discuția în calendar</a>
+      <a class="service-whatsapp" href="https://wa.me/40755523109" target="_blank" rel="noopener">Scrieți-mi pe WhatsApp</a>
+    </div>
   </div>
 </section>
 </main>
