@@ -39,12 +39,31 @@ a{color:#15171A}a:hover{color:#8A5410;text-decoration:underline}
 .service-faq { padding: 20px 24px; margin-bottom: 12px; background: #FFF; border: 1px solid #E2DFD8; border-radius: 8px; }
 .service-faq p { margin: 0; }
 .service-contact { background: #ECEAE5; }
+
+.skip-link { position: absolute; inset-block-start: 8px; inset-inline-start: 8px; z-index: 10; transform: translateY(calc(-100% - 16px)); background: #F2A33A; color: #15171A; padding: 10px 16px; border-radius: 6px; font-weight: 600; }
+.skip-link:focus { transform: translateY(0); }
+:focus-visible { outline: 2px solid #8A5410; outline-offset: 3px; }
+header :focus-visible, footer :focus-visible, #acasa :focus-visible, .service-hero :focus-visible { outline-color: #F2A33A; }
+
+.service-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.service-whatsapp { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 48px; padding: 10px 16px; border: 1px solid currentColor; border-radius: 6px; font-weight: 600; }
+.service-hero .service-whatsapp { color: #E5E7EA; }
+.service-hero .service-whatsapp:hover { color: #F2A33A; }
+.service-hero .service-booking-note { margin-bottom: 12px; font-size: 16px; }
+.service-example { padding: clamp(18px, 4vw, 28px); background: #FFFFFF; border: 1px solid #E2DFD8; border-radius: 8px; overflow-wrap: anywhere; }
+.service-example dl, .service-example ol { margin-bottom: 16px; }
+.service-example dt { margin: 12px 0 2px; font-weight: 600; }
+.service-example dd { margin: 0; }
+.service-example li + li { margin-top: 4px; }
+.service-example a { color: #8A5410; }
+.service-example p:last-child { margin-bottom: 0; }
 </style>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Trebuie să schimbăm aplicațiile pe care le folosim?","acceptedAnswer":{"@type":"Answer","text":"Începem cu instrumentele existente și verificăm ce date se pot prelua și unde pot fi trimise rezultatele. Dacă o integrare are limite, discutăm ce etapă poate fi testată separat."}},{"@type":"Question","name":"Cum controlăm accesul la date?","acceptedAnswer":{"@type":"Answer","text":"Stabilim ce informații sunt necesare, cine are nevoie de acces și dacă testul poate folosi exemple anonimizate. Configurarea depinde de aplicațiile folosite și de regulile firmei dumneavoastră."}},{"@type":"Question","name":"Poate sistemul să trimită mesaje automat?","acceptedAnswer":{"@type":"Answer","text":"Depinde de proces. Într-un pilot putem cere aprobarea unei persoane înainte de trimitere. Pentru situațiile standard putem defini reguli, iar cazurile ambigue sau incomplete ajung la echipă pentru verificare."}},{"@type":"Question","name":"Cât durează un proiect?","acceptedAnswer":{"@type":"Answer","text":"Orientativ, analiza durează o săptămână, iar implementarea între două și șase săptămâni. Durata depinde de complexitatea procesului, de date și de integrările necesare."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Trebuie să schimbăm aplicațiile pe care le folosim?","acceptedAnswer":{"@type":"Answer","text":"Începem cu instrumentele existente și verificăm ce date se pot prelua și unde pot fi trimise rezultatele. Dacă o integrare are limite, discutăm ce etapă poate fi testată separat."}},{"@type":"Question","name":"Cum sunt gestionate datele din pilot?","acceptedAnswer":{"@type":"Answer","text":"Pentru prima discuție puteți folosi exemple fictive sau anonimizate. Înainte de a trimite date pentru pilot, stabilim ce informații sunt necesare, unde sunt prelucrate, cine are acces și cât timp sunt păstrate. Detaliile depind de instrumentele alese și de regulile firmei dumneavoastră."}},{"@type":"Question","name":"Poate sistemul să trimită mesaje automat?","acceptedAnswer":{"@type":"Answer","text":"Depinde de proces. Într-un pilot putem cere aprobarea unei persoane înainte de trimitere. Pentru situațiile standard putem defini reguli, iar cazurile ambigue sau incomplete ajung la echipă pentru verificare."}},{"@type":"Question","name":"Cât durează un proiect?","acceptedAnswer":{"@type":"Answer","text":"Orientativ, analiza durează o săptămână, iar implementarea între două și șase săptămâni. Durata depinde de complexitatea procesului, de date și de integrările necesare."}}]}</script>
 </head>
 <body>
 <div style="font-family: 'Poppins', sans-serif; color: #15171A; background: #F6F5F2; font-size: 17px; line-height: 1.6">
+<a class="skip-link" href="#continut">Săriți la conținut</a>
 <header style="background: #15171A; color: #F4F5F6">
 <div style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="/#acasa" style="font-family: 'Poppins', sans-serif; font-size: 22px; font-weight: 700; color: #F4F5F6; text-decoration: none; display: flex; align-items: center; gap: 10px"><span style="display: inline-block; width: 22px; height: 4px; background: #F2A33A"></span><span style="display: flex; flex-direction: column; line-height: 1.15">George Pleșa<span style="font-family: 'Poppins', sans-serif; font-size: 13px; font-weight: 500; color: #9AA1A9">Consultant în eficiență operațională, digitalizare și integrare AI</span></span></a>
@@ -57,13 +76,17 @@ a{color:#15171A}a:hover{color:#8A5410;text-decoration:underline}
 </nav>
 </div>
 </header>
-<main>
+<main id="continut" tabindex="-1">
 <section class="service-hero">
   <div class="service-wrap">
     <a class="service-back" href="/#servicii">Toate serviciile</a>
-    <h1>Automatizare procese AI pentru firme în Cluj</h1>
+    <h1>Automatizarea proceselor cu AI pentru firme din Cluj</h1>
     <p>Reduceți timpul pe care echipa îl petrece cu e-mailuri, documente, comenzi și rapoarte repetitive. Alegem un proces clar, testăm soluția pe exemple reale și măsurăm rezultatul înainte de a o extinde.</p>
-    <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1iBEu5ObnUSwxjOwbeSz7v2hGVMUgIen-_JUvaFcZynz_-HZnevfdiTfcpIJ1S6fcvrXhoKynU" target="_blank" rel="noopener" style="background: #F2A33A; color: #15171A; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 6px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Programați discuția în calendar</a>
+    <p class="service-booking-note">Prima discuție este gratuită și durează 30 de minute.</p>
+    <div class="service-actions">
+      <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1iBEu5ObnUSwxjOwbeSz7v2hGVMUgIen-_JUvaFcZynz_-HZnevfdiTfcpIJ1S6fcvrXhoKynU" target="_blank" rel="noopener" style="background: #F2A33A; color: #15171A; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 6px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Programați discuția în calendar</a>
+      <a class="service-whatsapp" href="https://wa.me/40755523109" target="_blank" rel="noopener">Scrieți-mi pe WhatsApp</a>
+    </div>
   </div>
 </section>
 <div class="service-wrap service-body">
@@ -76,6 +99,17 @@ a{color:#15171A}a:hover{color:#8A5410;text-decoration:underline}
     <h2>Ce include serviciul</h2>
     <p>Analizez fluxul de lucru, datele de intrare, aplicațiile folosite și excepțiile care apar în practică. Propun instrumentele potrivite și explic ce poate fi automatizat integral, ce poate fi asistat de AI și unde rămâne decizia echipei. Stabilim de la început cum verificăm rezultatele și ce se întâmplă când sistemul întâlnește un caz pe care nu îl poate trata.</p>
 <p>În funcție de proiect, livrarea poate include o automatizare, un agent AI pentru o sarcină delimitată, instrucțiuni de utilizare și instruirea echipei. Pentru un pilot alegem criteriile de verificare împreună. Putem urmări timpul de procesare, numărul de corecții manuale și cazurile trimise spre verificare. Dacă soluția merge în producție, stabilim responsabilitățile pentru întreținere și actualizare.</p>
+  </section>
+<section class="service-example">
+    <h2>Exemplu de automatizare a comenzilor pe e-mail</h2>
+    <p>Exemplu ilustrativ de flux cu verificare umană.</p>
+    <ol>
+      <li>O comandă ajunge pe e-mail, ca mesaj sau document atașat.</li>
+      <li>Soluția extrage codul produsului, cantitatea și data cerută pentru livrare.</li>
+      <li>Un coleg verifică informațiile și completează câmpurile lipsă sau neclare.</li>
+      <li>Datele aprobate sunt exportate în Excel.</li>
+    </ol>
+    <p>Pentru un exemplu dintr-un proiect realizat, vedeți <a href="/#scanbon-demo">cum extrage ScanBon datele dintr-un bon</a>.</p>
   </section>
   <section>
     <h2>Cum lucrăm în patru pași</h2>
@@ -94,7 +128,7 @@ a{color:#15171A}a:hover{color:#8A5410;text-decoration:underline}
   <section>
     <h2>Întrebări frecvente</h2>
     <div class="service-faq"><h3>Trebuie să schimbăm aplicațiile pe care le folosim?</h3><p>Începem cu instrumentele existente și verificăm ce date se pot prelua și unde pot fi trimise rezultatele. Dacă o integrare are limite, discutăm ce etapă poate fi testată separat.</p></div>
-    <div class="service-faq"><h3>Cum controlăm accesul la date?</h3><p>Stabilim ce informații sunt necesare, cine are nevoie de acces și dacă testul poate folosi exemple anonimizate. Configurarea depinde de aplicațiile folosite și de regulile firmei dumneavoastră.</p></div>
+    <div class="service-faq"><h3>Cum sunt gestionate datele din pilot?</h3><p>Pentru prima discuție puteți folosi exemple fictive sau anonimizate. Înainte de a trimite date pentru pilot, stabilim ce informații sunt necesare, unde sunt prelucrate, cine are acces și cât timp sunt păstrate. Detaliile depind de instrumentele alese și de regulile firmei dumneavoastră.</p></div>
     <div class="service-faq"><h3>Poate sistemul să trimită mesaje automat?</h3><p>Depinde de proces. Într-un pilot putem cere aprobarea unei persoane înainte de trimitere. Pentru situațiile standard putem defini reguli, iar cazurile ambigue sau incomplete ajung la echipă pentru verificare.</p></div>
     <div class="service-faq"><h3>Cât durează un proiect?</h3><p>Orientativ, analiza durează o săptămână, iar implementarea între două și șase săptămâni. Durata depinde de complexitatea procesului, de date și de integrările necesare.</p></div>
   </section>
@@ -103,7 +137,10 @@ a{color:#15171A}a:hover{color:#8A5410;text-decoration:underline}
   <div class="service-wrap">
     <h2>Programați o discuție</h2>
     <p>Rezervați prima discuție gratuită, de 30 de minute. Alegeți o sarcină repetitivă din firma dumneavoastră și discutăm cum am putea testa automatizarea ei.</p>
-    <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1iBEu5ObnUSwxjOwbeSz7v2hGVMUgIen-_JUvaFcZynz_-HZnevfdiTfcpIJ1S6fcvrXhoKynU" target="_blank" rel="noopener" style="background: #F2A33A; color: #15171A; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 6px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Programați discuția în calendar</a>
+    <div class="service-actions">
+      <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1iBEu5ObnUSwxjOwbeSz7v2hGVMUgIen-_JUvaFcZynz_-HZnevfdiTfcpIJ1S6fcvrXhoKynU" target="_blank" rel="noopener" style="background: #F2A33A; color: #15171A; text-decoration: none; font-weight: 600; padding: 14px 24px; border-radius: 6px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Programați discuția în calendar</a>
+      <a class="service-whatsapp" href="https://wa.me/40755523109" target="_blank" rel="noopener">Scrieți-mi pe WhatsApp</a>
+    </div>
   </div>
 </section>
 </main>
