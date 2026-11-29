@@ -62,6 +62,10 @@ header :focus-visible, footer :focus-visible, #acasa :focus-visible, .service-he
 .service-example li + li { margin-top: 4px; }
 .service-example a { color: #8A5410; }
 .service-example p:last-child { margin-bottom: 0; }
+.audit-route-links { display: flex; flex-wrap: wrap; gap: 5px 20px; margin: 0 0 14px; }
+.audit-route-links a { display: inline-flex; align-items: center; min-height: 44px; color: #E5E7EA; text-underline-offset: 4px; }
+.audit-route-links a:hover { color: #F2A33A; }
+#diagnostic-business, #audit-procese { scroll-margin-top: 20px; }
 </style>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Cât durează un audit operațional?","acceptedAnswer":{"@type":"Answer","text":"Diagnosticul rapid include o zi în firmă și un raport scurt. Un diagnostic complet presupune, de regulă, trei până la patru zile la fața locului, urmate de redactarea raportului și prezentarea concluziilor."}},{"@type":"Question","name":"Ce date trebuie să pregătim și când le trimitem?","acceptedAnswer":{"@type":"Answer","text":"Pentru prima discuție este suficientă o descriere a procesului și a blocajului. După ce stabilim obiectivul, alegem împreună documentele necesare și convenim cum le transmiteți și cine are acces. Puteți începe cu un exemplu anonimizat."}},{"@type":"Question","name":"Putem începe dacă datele sunt incomplete?","acceptedAnswer":{"@type":"Answer","text":"Da. Pornim de la documentele disponibile și, când este relevant, observăm activitatea în teren. Raportul arată ce concluzii sunt susținute de date și ce mai trebuie măsurat."}},{"@type":"Question","name":"Puteți ajuta și la implementare?","acceptedAnswer":{"@type":"Answer","text":"Da. După prezentarea auditului putem stabili un proiect separat de implementare, cu responsabilități, activități și indicatori definiți împreună cu echipa dumneavoastră."}}]}</script>
@@ -88,6 +92,10 @@ header :focus-visible, footer :focus-visible, #acasa :focus-visible, .service-he
     <a class="service-back" href="/#servicii">Toate serviciile</a>
     <h1>Audit operațional și diagnostic de business</h1>
     <p>Dacă vânzările au scăzut, pregătiți o relansare sau aveți blocaje în activitatea zilnică, verific ce se întâmplă și vă recomand de unde să începeți.</p>
+    <nav class="audit-route-links" aria-label="Alegeți tipul de analiză">
+      <a href="#diagnostic-business">Diagnostic de business</a>
+      <a href="#audit-procese">Audit operațional</a>
+    </nav>
     <p class="service-booking-note">Acesta este un serviciu de consultanță pe care îl ofer direct. <a style="color: #E5E7EA; text-underline-offset: 4px" href="/#kyntra">Kyntra Insight</a> este platforma software pe care o testăm în proiecte pilot.</p>
     <p class="service-booking-note">Prima discuție este gratuită și durează 30 de minute.</p>
     <div class="service-actions">
@@ -98,7 +106,7 @@ header :focus-visible, footer :focus-visible, #acasa :focus-visible, .service-he
 </section>
 <div class="service-wrap service-body">
   <section>
-    <h2>Diagnostic pentru decizii de business</h2>
+    <h2 id="diagnostic-business">Diagnostic pentru decizii de business</h2>
     <p>Pornim de la decizia pe care o aveți de luat. Dacă vreți să relansați un produs sau să atrageți alți clienți, analizez oferta, felul în care cumpără clienții, canalele prin care ajungeți la ei și costurile. Verific și ce poate susține echipa cu resursele pe care le are. Primiți opțiunile comparate, o recomandare și un prim test care vă ajută să decideți dacă merită să investiți mai departe.</p>
     <p>Implementarea se stabilește separat. Dacă știți deja ce proces vreți să simplificați, vedeți <a href="/automatizare-ai/">serviciul de digitalizare și automatizare cu AI</a>.</p>
   </section>
