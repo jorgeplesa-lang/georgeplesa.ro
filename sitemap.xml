@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://georgeplesa.ro/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://georgeplesa.ro/audit-operational/</loc>
@@ -23,5 +23,9 @@
   <url>
     <loc>https://georgeplesa.ro/checklist-audit-operational/</loc>
     <lastmod>2026-11-29</lastmod>
+  </url>
+<url>
+    <loc>https://georgeplesa.ro/kyntra/</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>
