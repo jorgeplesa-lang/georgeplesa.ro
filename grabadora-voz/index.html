@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#142622">
+<title>Grabadora de voz · George Pleșa</title>
+<style>
+:root{color-scheme:light;--bg:#f4f3e9;--ink:#172b25;--muted:#415b51;--green:#00644d;--line:#c9d8cd;--lime:#d9f184;--card:#fffdf5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(100%,720px);margin:auto;padding:26px max(16px,env(safe-area-inset-left)) 48px;padding-right:max(16px,env(safe-area-inset-right))}
+header{padding:18px 4px 24px}.brand{margin:0 0 7px;font-size:.78rem;letter-spacing:.13em;font-weight:750;color:var(--green)}
+h1{font-size:clamp(2.35rem,8vw,4rem);line-height:1;letter-spacing:-.06em;margin:0 0 10px}p{margin:6px 0;color:var(--muted)}
+section,details{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:17px;margin-bottom:12px}
+h2{font-size:1.15rem;line-height:1.2;margin:0}.between,.buttons,.levels{display:flex;align-items:center;justify-content:space-between;gap:8px}.buttons{justify-content:start;flex-wrap:wrap;margin-top:12px}
+button,.import{font:inherit;font-weight:700;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:#eff4e8;cursor:pointer}
+.primary{background:var(--green);border-color:var(--green);color:white}.primary:active{background:#124e40}button:disabled,.import:has(input:disabled){opacity:.5;cursor:default}
+button:focus-visible,summary:focus-visible,.import:focus-within{outline:3px solid #19775d;outline-offset:3px}.import input{position:absolute;width:1px;height:1px;opacity:0}
+.dot{width:11px;height:11px;border-radius:50%;background:#ffe5de;display:inline-block}.stop{width:11px;height:11px;border-radius:2px;background:#ffe5de}
+#time{font-size:1.4rem;font-variant-numeric:tabular-nums;font-weight:700}.meter{height:11px;background:#e3e9df;border-radius:6px;overflow:hidden;margin-top:14px}
+#level{height:100%;width:0;background:linear-gradient(90deg,#2c9873,#75ad52 80%,#be4d34);transition:width .08s linear}
+.levels{color:var(--muted);font-size:.77rem;margin-top:4px}#status{min-height:1.55em;margin:12px 0 0;font-size:.92rem}.error{color:#932f1a!important}
+.audio-row{margin-top:13px}audio{width:100%;margin-top:4px;display:block}.audio-row p{font-size:.85rem}details{padding:12px 17px}summary{cursor:pointer;font-weight:700}blockquote{margin:12px 0 3px;padding-left:13px;border-left:3px solid var(--green)}
+footer{color:var(--muted);font-size:.8rem;margin:14px 4px 0}[hidden]{display:none!important}
+@media(max-width:390px){.buttons button,.buttons .import{flex:1}}
+</style>
+</head>
+<body>
+<main>
+<header><p class="brand">GEORGE PLEȘA</p><h1>Grabadora de voz</h1><p>Graba con el móvil, escucha la diferencia y guarda tu toma.</p></header>
+<section aria-labelledby="record-heading">
+<div class="between"><h2 id="record-heading">Grabar</h2><output id="time">00:00</output></div>
+<p>Pulsa Grabar, deja un segundo de silencio y empieza a hablar.</p>
+<div class="buttons">
+<button id="record" class="primary"><span class="dot" aria-hidden="true"></span>Grabar</button>
+<button id="stop" class="primary" hidden><span class="stop" aria-hidden="true"></span>Detener</button>
+<label class="import">Importar audio<input id="file" type="file" accept="audio/*,.wav,.mp3,.m4a,.webm,.ogg,.aac,.3gp"></label>
+</div>
+<div class="meter" aria-hidden="true"><div id="level"></div></div>
+<div class="levels"><span>Silencio</span><span id="level-text">Micrófono cerrado</span><span>Pico</span></div>
+<p id="status" role="status" aria-live="polite"></p>
+</section>
+<details id="script">
+<summary>Leer el guion en rumano</summary>
+<blockquote lang="ro">Ai loc în depozit, dar comenzile tot pleacă târziu?<br>
+Urmărește traseul echipei când pregătește o comandă.<br>
+Dacă produsele care se vând cel mai des sunt departe, încearcă să le muți mai aproape.<br>
+Apoi măsoară din nou traseul și timpul de pregătire.<br>
+Mai găsești cinci indicatori în ghidul de pe georgeplesa.ro.</blockquote>
+</details>
+<section id="listen" aria-labelledby="listen-heading" hidden>
+<h2 id="listen-heading">Escuchar la toma</h2>
+<div class="audio-row"><label for="original">Original</label><audio id="original" controls preload="metadata"></audio></div>
+<div class="buttons"><button id="clean" class="primary">Limpiar audio</button><button id="save-original">Guardar original</button></div>
+<div id="processed" class="audio-row" hidden><label for="after">Con limpieza</label><audio id="after" controls preload="metadata"></audio><p>Se ha reducido el ruido de fondo y ajustado el volumen.</p>
+<div class="buttons"><button id="save" class="primary">Descargar WAV</button><button id="share" hidden>Compartir</button></div></div>
+</section>
+<footer>El audio se procesa en este dispositivo. Descárgalo antes de salir para conservar la toma.</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const state = { context: null, recorder: null, stream: null, audio: null, cleaned: null, busy: false, timer: null, frame: null };
+const limit = 180;
+const types = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"];
+const AudioEngine = window.AudioContext || window.webkitAudioContext;
+
+function message(text, isError = false) {
+  $("status").textContent = text;
+  $("status").classList.toggle("error", isError);
+}
+function controls() {
+  const running = Boolean(state.recorder);
+  $("record").hidden = running;
+  $("stop").hidden = !running;
+  $("record").disabled = state.busy;
+  $("stop").disabled = state.busy;
+  $("file").disabled = running || state.busy;
+  $("clean").disabled = running || state.busy || !state.audio;
+}
+function clock(seconds) {
+  $("time").textContent = [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, "0")).join(":");
+}
+function track(id, blob) {
+  const target = $(id);
+  target.pause();
+  if (target.dataset.url) URL.revokeObjectURL(target.dataset.url);
+  target.removeAttribute("src");
+  if (blob) {
+    target.dataset.url = URL.createObjectURL(blob);
+    target.src = target.dataset.url;
+  } else {
+    delete target.dataset.url;
+    target.load();
+  }
+}
+function setSource(blob) {
+  if (!blob.size) throw new Error("La toma está vacía. Prueba otra vez.");
+  if (blob.size > 40 * 1024 * 1024) throw new Error("El audio supera 40 MB. Usa un fragmento más corto.");
+  state.audio = blob;
+  state.cleaned = null;
+  track("original", blob);
+  track("after", null);
+  $("processed").hidden = true;
+  $("listen").hidden = false;
+  controls();
+}
+function closeMic() {
+  cancelAnimationFrame(state.frame);
+  clearInterval(state.timer);
+  state.stream?.getTracks().forEach(item => item.stop());
+  state.context?.close().catch(() => {});
+  state.stream = null;
+  state.context = null;
+  $("level").style.width = "0%";
+  $("level-text").textContent = "Micrófono cerrado";
+}
+function meter(context, stream) {
+  const analyser = context.createAnalyser();
+  analyser.fftSize = 1024;
+  context.createMediaStreamSource(stream).connect(analyser);
+  const bytes = new Float32Array(analyser.fftSize);
+  function paint() {
+    analyser.getFloatTimeDomainData(bytes);
+    let peak = 0;
+    for (const sample of bytes) peak = Math.max(peak, Math.abs(sample));
+    const db = Math.max(-55, 20 * Math.log10(Math.max(0.001, peak)));
+    $("level").style.width = `${100 * (db + 55) / 55}%`;
+    $("level-text").textContent = db > -2 ? "Riesgo de saturación" : db < -48 ? "Silencio" : `${Math.round(db)} dBFS`;
+    state.frame = requestAnimationFrame(paint);
+  }
+  paint();
+}
+async function record() {
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder || !AudioEngine) {
+    message("Usa Chrome o Samsung Internet actualizado y abre la página directamente.", true);
+    return;
+  }
+  state.busy = true;
+  controls();
+  try {
+    state.context = new AudioEngine();
+    const resuming = state.context.resume().catch(() => {});
+    state.stream = await navigator.mediaDevices.getUserMedia({ audio: {
+      channelCount: 1, autoGainControl: false, echoCancellation: false, noiseSuppression: false,
+    }});
+    await resuming;
+    const mimeType = types.find(type => MediaRecorder.isTypeSupported(type));
+    const rec = new MediaRecorder(state.stream, { ...(mimeType && {mimeType}), audioBitsPerSecond: 128000 });
+    const chunks = [];
+    rec.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
+    rec.onstop = () => {
+      closeMic();
+      state.recorder = null;
+      state.busy = false;
+      try {
+        setSource(new Blob(chunks, { type: rec.mimeType }));
+        message("Toma lista. Escúchala o pulsa Limpiar audio.");
+        $("listen").scrollIntoView({ block: "nearest", behavior: "smooth" });
+      } catch (error) {
+        message(error.message, true);
+      }
+      controls();
+    };
+    rec.onerror = () => {
+      closeMic();
+      state.recorder = null;
+      state.busy = false;
+      controls();
+      message("La grabación se interrumpió. Puedes empezar otra toma.", true);
+    };
+    rec.start(300);
+    state.recorder = rec;
+    const started = Date.now();
+    clock(0);
+    meter(state.context, state.stream);
+    state.timer = setInterval(() => {
+      const elapsed = Math.floor((Date.now() - started) / 1000);
+      clock(elapsed);
+      if (elapsed >= limit && rec.state === "recording") stop();
+    }, 200);
+    message("Grabando. Mantén esta pestaña abierta.");
+  } catch (error) {
+    closeMic();
+    message(error.name === "NotAllowedError" ? "Permite el acceso al micrófono en los ajustes de este sitio." : "No se pudo abrir el micrófono.", true);
+  } finally {
+    state.busy = false;
+    controls();
+  }
+}
+function stop() {
+  if (state.recorder?.state !== "recording") return;
+  state.busy = true;
+  clearInterval(state.timer);
+  state.recorder.stop();
+  controls();
+}
+function fft(real, imag, inverse) {
+  const size = real.length;
+  for (let i = 1, j = 0; i < size; i++) {
+    let bit = size >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) {
+      let value = real[i]; real[i] = real[j]; real[j] = value;
+      value = imag[i]; imag[i] = imag[j]; imag[j] = value;
+    }
+  }
+  for (let width = 2; width <= size; width *= 2) {
+    const angle = (inverse ? 2 : -2) * Math.PI / width;
+    const cos = Math.cos(angle), sin = Math.sin(angle), half = width >> 1;
+    for (let i = 0; i < size; i += width) {
+      let wr = 1, wi = 0;
+      for (let j = 0; j < half; j++) {
+        const a = i + j, b = a + half;
+        const r = wr * real[b] - wi * imag[b], im = wr * imag[b] + wi * real[b];
+        real[b] = real[a] - r; imag[b] = imag[a] - im;
+        real[a] += r; imag[a] += im;
+        const next = wr * cos - wi * sin;
+        wi = wr * sin + wi * cos;
+        wr = next;
+      }
+    }
+  }
+  if (inverse) for (let i = 0; i < size; i++) real[i] /= size;
+}
+function reduceNoise(samples, rate, progress) {
+  const n = 1024, hop = 512, half = n / 2;
+  const window = Float32Array.from({ length: n }, (_, i) => Math.sin(Math.PI * (i + 0.5) / n));
+  let prevIn = 0, prevOut = 0;
+  const decay = Math.exp(-2 * Math.PI * 85 / rate);
+  for (let i = 0; i < samples.length; i++) {
+    const input = samples[i];
+    prevOut = decay * (prevOut + input - prevIn); prevIn = input; samples[i] = prevOut;
+  }
+  const real = new Float32Array(n), imag = new Float32Array(n);
+  function load(start) {
+    imag.fill(0);
+    for (let j = 0; j < n; j++) real[j] = (samples[start + j] || 0) * window[j];
+  }
+  const candidates = [];
+  const edge = Math.min(samples.length, rate * 6);
+  for (let start = 0; start + n <= samples.length; start += hop * 2) {
+    if (start > edge && start < samples.length - edge) continue;
+    load(start);
+    let energy = 0;
+    for (const x of real) energy += x * x;
+    candidates.push({ start, energy });
+  }
+  candidates.sort((a, b) => a.energy - b.energy);
+  const profile = new Float32Array(half + 1);
+  const count = Math.min(20, Math.max(1, Math.floor(candidates.length * 0.16)));
+  const low = candidates[0]?.energy || 0;
+  const middle = candidates[Math.floor(candidates.length * 0.52)]?.energy || 0;
+  const factor = middle > low * 6 ? 1.65 : 0.75;
+  for (const frame of candidates.slice(0, count)) {
+    load(frame.start); fft(real, imag, false);
+    for (let k = 0; k <= half; k++) profile[k] += (real[k] ** 2 + imag[k] ** 2) / count;
+  }
+  const output = new Float32Array(samples.length);
+  const smooth = new Float32Array(half + 1).fill(1);
+  for (let start = -hop, step = 0; start < samples.length; start += hop, step++) {
+    load(start); fft(real, imag, false);
+    for (let k = 0; k <= half; k++) {
+      const power = real[k] ** 2 + imag[k] ** 2;
+      const gain = Math.sqrt(Math.max(0.075, 1 - factor * profile[k] / Math.max(power, 1e-10)));
+      smooth[k] = smooth[k] * 0.28 + gain * 0.72;
+      real[k] *= smooth[k]; imag[k] *= smooth[k];
+      if (k && k < half) { real[n - k] *= smooth[k]; imag[n - k] *= smooth[k]; }
+    }
+    fft(real, imag, true);
+    for (let j = Math.max(0, -start); j < n && start + j < samples.length; j++) output[start + j] += real[j] * window[j];
+    if (step % 160 === 0) progress(Math.max(0, start / samples.length));
+  }
+  let total = 0, frames = 0;
+  for (let i = 0; i < output.length; i += 1024) {
+    let energy = 0;
+    const end = Math.min(output.length, i + 1024);
+    for (let j = i; j < end; j++) energy += output[j] ** 2;
+    const rms = Math.sqrt(energy / (end - i));
+    if (rms > 0.017) { total += rms * rms; frames++; }
+  }
+  if (!frames) return output;
+  const gain = Math.min(5, 0.125 / Math.sqrt(total / frames));
+  const attack = Math.exp(-1 / (0.007 * rate));
+  const release = Math.exp(-1 / (0.14 * rate));
+  let envelope = 0;
+  for (let i = 0; i < output.length; i++) {
+    let value = output[i] * gain;
+    const power = value * value;
+    const speed = power > envelope ? attack : release;
+    envelope = envelope * speed + power * (1 - speed);
+    const quiet = Math.min(1, Math.sqrt(envelope) / 0.022);
+    value *= 0.27 + 0.73 * quiet;
+    if (Math.abs(value) > 0.73) value = Math.sign(value) * (0.73 + 0.16 * Math.tanh((Math.abs(value) - 0.73) / 0.16));
+    output[i] = value;
+  }
+  return output;
+}
+function cleanInWorker(samples, rate) {
+  return new Promise((resolve, reject) => {
+    const code = `${fft.toString()}\n${reduceNoise.toString()}\nonmessage=e=>{try{const result=reduceNoise(e.data.samples,e.data.rate,p=>postMessage({p}));postMessage({result},[result.buffer]);}catch(err){postMessage({error:err.message});}};`;
+    const url = URL.createObjectURL(new Blob([code], { type: "text/javascript" }));
+    const worker = new Worker(url);
+    const finish = () => { worker.terminate(); URL.revokeObjectURL(url); };
+    worker.onmessage = event => {
+      const { result, error, p } = event.data;
+      if (result) { finish(); resolve(result); }
+      else if (error) { finish(); reject(new Error(error)); }
+      else message(`Limpiando audio… ${Math.round(p * 100)} %`);
+    };
+    worker.onerror = () => { finish(); reject(new Error("No se pudo limpiar esta toma.")); };
+    worker.postMessage({ samples, rate }, [samples.buffer]);
+  });
+}
+function toWav(data, rate) {
+  const result = new Uint8Array(44 + data.length * 3);
+  const view = new DataView(result.buffer);
+  for (const [pos, value] of [[0,"RIFF"],[8,"WAVE"],[12,"fmt "],[36,"data"]]) {
+    result.set(new TextEncoder().encode(value), pos);
+  }
+  view.setUint32(4, result.length - 8, true);
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, rate, true);
+  view.setUint32(28, rate * 3, true);
+  view.setUint16(32, 3, true);
+  view.setUint16(34, 24, true);
+  view.setUint32(40, result.length - 44, true);
+  let byte = 44;
+  for (const item of data) {
+    const x = Math.max(-8388608, Math.min(8388607, Math.round(item * 8388608)));
+    result[byte++] = x & 255; result[byte++] = (x >> 8) & 255; result[byte++] = (x >> 16) & 255;
+  }
+  return new File([result], "voz-george-limpia.wav", { type: "audio/wav" });
+}
+async function process() {
+  if (!state.audio || state.busy) return;
+  state.busy = true;
+  controls();
+  message("Preparando el audio…");
+  let context;
+  try {
+    context = new AudioEngine({sampleRate: 48000});
+    const buffer = await context.decodeAudioData(await state.audio.arrayBuffer());
+    if (buffer.duration > limit + 1) throw new Error("Para limpiar el audio, elige una toma de hasta tres minutos.");
+    const mono = new Float32Array(buffer.length);
+    for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+      const source = buffer.getChannelData(channel);
+      for (let i = 0; i < mono.length; i++) mono[i] += source[i] / buffer.numberOfChannels;
+    }
+    state.cleaned = toWav(await cleanInWorker(mono, buffer.sampleRate), buffer.sampleRate);
+    track("after", state.cleaned);
+    $("processed").hidden = false;
+    $("share").hidden = !navigator.canShare?.({ files: [state.cleaned] });
+    message("Versión limpia lista. Compárala con el original.");
+    $("processed").scrollIntoView({ block: "nearest", behavior: "smooth" });
+  } catch (error) {
+    message(error.name === "EncodingError" ? "No se reconoce este formato de audio." : error.message, true);
+  } finally {
+    await context?.close().catch(() => {});
+    state.busy = false;
+    controls();
+  }
+}
+function download(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url; anchor.download = name;
+  document.body.append(anchor); anchor.click(); anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 12000);
+}
+$("record").onclick = record;
+$("stop").onclick = stop;
+$("clean").onclick = process;
+$("file").onchange = event => {
+  const blob = event.target.files[0];
+  event.target.value = "";
+  if (!blob) return;
+  try { setSource(blob); message("Audio importado."); }
+  catch (error) { message(error.message, true); }
+};
+$("save-original").onclick = () => {
+  const blob = state.audio;
+  if (!blob) return;
+  const ext = blob.type.includes("mp4") ? "m4a" : blob.type.includes("ogg") ? "ogg" : "webm";
+  download(blob, blob.name || `voz-george-original.${ext}`);
+};
+$("save").onclick = () => { if (state.cleaned) download(state.cleaned, state.cleaned.name); };
+$("share").onclick = () => navigator.share({ files: [state.cleaned] }).catch(error => {
+  if (error.name !== "AbortError") message("No se pudo abrir el menú de compartir. Puedes descargar el WAV.", true);
+});
+for (const [one, other] of [["original","after"],["after","original"]]) $(one).onplay = () => $(other).pause();
+window.addEventListener("pagehide",closeMic);
+controls();
+</script>
+</body>
+</html>
